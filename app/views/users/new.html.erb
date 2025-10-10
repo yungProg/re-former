@@ -1,5 +1,5 @@
-<form method="post" action="/users" accept-charset="UTF-8" data-turbo="false">
-    <input type="hidden" name="authenticity_token" value="<%= form_authenticity_token %>">
+<!-- <form method="post" action="/users" accept-charset="UTF-8" data-turbo="false">
+    <input type="hidden" name="authenticity_token" value="<%# form_authenticity_token %>">
     <div>
         <label for="username">Username</label><br>
         <input type="text" name="user[username]" id="username">
@@ -13,4 +13,21 @@
         <input type="password" name="user[password]" id="password">
     </div>
     <input type="submit" value="Create">
-</form>
+</form>-->
+
+<%= form_tag("/users", method:"post") do%>
+    <%= hidden_field_tag(:authenticity_token, "form_authenticity_token") %>
+    <div>
+        <%= label_tag(:username, "username") %><br>
+        <%= text_field_tag(:username) %>
+    </div>
+    <div>
+        <%= label_tag(:email, "Email") %><br>
+        <%= email_field_tag(:email) %>
+    </div>
+    <div>
+        <%= label_tag(:password, "Password") %><br>
+        <%= password_field_tag(:password) %>
+    </div>
+    <%= submit_tag("Create") %>
+<% end %>
