@@ -15,19 +15,38 @@
     <input type="submit" value="Create">
 </form>-->
 
-<%= form_tag("/users", method:"post") do%>
-    <%= hidden_field_tag(:authenticity_token, "form_authenticity_token") %>
-    <div>
-        <%= label_tag(:username, "username") %><br>
-        <%= text_field_tag(:username) %>
+<%# form_tag("/users", method:"post") do%>
+    <%# hidden_field_tag(:authenticity_token, "form_authenticity_token") %>
+    <!--<div>
+        <%# label_tag(:username, "username") %><br>
+        <%# text_field_tag(:username) %>
     </div>
     <div>
-        <%= label_tag(:email, "Email") %><br>
-        <%= email_field_tag(:email) %>
+        <%# label_tag(:email, "Email") %><br>
+        <%# email_field_tag(:email) %>
     </div>
     <div>
-        <%= label_tag(:password, "Password") %><br>
-        <%= password_field_tag(:password) %>
+        <%# label_tag(:password, "Password") %><br>
+        <%# password_field_tag(:password) %>
+    </div>-->
+    <%# submit_tag("Create") %>
+<%# end %>
+
+<%= form_with model: @user do |form| %>
+    <div>
+        <%= form.label :username, "How should we call you" %><br>
+        <%= form.text_field :username, placeholder: "Username" %>
     </div>
-    <%= submit_tag("Create") %>
+
+    <div>
+        <%= form.label :email, "Official way to contact you" %><br>
+        <%= form.email_field :email, placeholder: "someone@example.com" %>
+    </div>
+
+    <div>
+        <%= form.label :password, "Secure your account" %><br>
+        <%= form.password_field :password, placeholder: "Password" %>
+    </div>
+
+    <%= form.submit "Register" %>
 <% end %>
