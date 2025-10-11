@@ -36,16 +36,25 @@
     <div>
         <%= form.label :username, "How should we call you" %><br>
         <%= form.text_field :username, placeholder: "Username" %>
+        <% @user.errors.full_messages_for(:username).each do |message| %>
+            <div><%= message %></div>
+        <% end %>
     </div>
 
     <div>
         <%= form.label :email, "Official way to contact you" %><br>
         <%= form.email_field :email, placeholder: "someone@example.com" %>
+        <% @user.errors.full_messages_for(:email).each do |message| %>
+            <div><%= message %></div>
+        <% end %>
     </div>
 
     <div>
         <%= form.label :password, "Secure your account" %><br>
         <%= form.password_field :password, placeholder: "Password" %>
+        <% @user.errors.full_messages_for(:password).each do |message| %>
+            <div><%= message %></div>
+        <% end %>
     </div>
 
     <%= form.submit "Register" %>
